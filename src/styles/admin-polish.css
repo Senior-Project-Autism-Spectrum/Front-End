@@ -1,0 +1,18 @@
+.adm-card { border: 1px solid #dde3f0; box-shadow: 0 2px 8px rgba(34, 43, 69, .06); }
+.adm-main { padding-bottom: 48px; }
+
+.adm-bar { background: #d5ddf0; background: color-mix(in srgb, var(--blue) 25%, white); border-radius: 10px; }
+.adm-bar.peak { background: #6f89c2; background: color-mix(in srgb, var(--blue) 70%, white); }
+.adm-track { height: 8px; background: #e6e9f0; }
+.adm-fill { background: #6f89c2; background: color-mix(in srgb, var(--blue) 70%, white); }
+.adm-shell *, .adm-shell *::before, .adm-shell *::after { box-sizing: border-box; }
+
+@media (min-width: 768px) {
+  .adm-list { gap: 20px 24px; }
+  .adm-list.adm-list-single { grid-template-columns: 1fr; max-width: 760px; }
+
+  .adm-chart { height: 170px; justify-content: space-evenly; gap: 0; }
+  .adm-bar { flex: none; width: 44px; }
+  .adm-seg { max-width: 360px; }
+  .adm-seg button { padding: 10px; }
+}

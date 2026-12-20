@@ -1,0 +1,54 @@
+.adm-shell { min-height: 100dvh; }
+.adm-brand { display: none; }
+.adm-nav { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+
+@media (min-width: 480px) {
+  .adm-shell { max-width: 560px; }
+}
+
+@media (min-width: 768px) {
+  .adm-shell { max-width: none; margin: 0; flex-direction: row; }
+
+  .adm-nav {
+    order: -1;
+    position: sticky; top: 0; align-self: flex-start;
+    height: 100dvh; width: 240px; flex: none; box-sizing: border-box;
+    margin: 0; border-radius: 0; box-shadow: none;
+    border-inline-end: 1px solid var(--soft);
+    flex-direction: column; justify-content: flex-start; gap: 6px; padding: 28px 16px;
+  }
+  .adm-brand { display: block; font-size: 1.5rem; font-weight: 700; color: var(--blue); padding: 0 12px 20px; }
+  .adm-tab { padding: 12px 16px; border-radius: 14px; font-size: 1rem; }
+  .adm-tab:hover { background: var(--bg); }
+  .adm-tab.active { background: var(--soft); }
+
+  .adm-main { flex: 1; min-width: 0; max-width: 1000px; margin: 0 auto; padding: 40px 48px; box-sizing: border-box; }
+  .adm-title { font-size: 1.7rem; }
+  .adm-title.big { font-size: 2rem; }
+
+  .adm-stats { grid-template-columns: repeat(4, 1fr); }
+  .adm-card.stat strong { font-size: 2.2rem; }
+  .adm-chart { height: 240px; }
+
+  .adm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .adm-list > .adm-hint { grid-column: 1 / -1; }
+
+  .adm-form { max-width: 520px; }
+  .adm-thread { max-width: 720px; }
+  .adm-search { max-width: 520px; }
+  .adm-btn.primary.adm-linkbtn, .adm-btn.soft.adm-linkbtn { width: auto; align-self: flex-start; padding: 14px 32px; }
+
+  .adm-overlay.bottom { align-items: center; padding: 20px; }
+  .adm-overlay.bottom .adm-dialog { border-radius: 28px; }
+
+  .adm-main.adm-login { max-width: 420px; padding: 40px 20px; }
+
+  a.adm-card.stat:hover, .adm-user:hover { box-shadow: 0 4px 16px rgba(34,43,69,.1); }
+  .adm-chip:hover { background: var(--soft); }
+  .adm-chip.on:hover { background: var(--blue); }
+}
+
+@media (min-width: 1280px) {
+  .adm-main { max-width: 1160px; }
+  .adm-nav { width: 260px; }
+}
