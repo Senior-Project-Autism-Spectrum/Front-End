@@ -1,0 +1,201 @@
+/* ===== عبادتي والوضوء (واجهة الطفل ٧-١٠). كل الكلاسات بتبدأ بـ wd- ===== */
+body { margin: 0; } /* بيلغي هامش المتصفح الافتراضي عشان الشاشة تظهر كاملة من غير سكرول */
+.wd { --blue:#1976d2; --bg:#e3f0fb; --ink:#17356b; --muted:#5d7391; --gold-d:#d79c14; --green:#1fb585; --red:#e0475b; --shadow:#c4d6ea;
+  --gutter: max(16px, calc((100% - 1080px) / 2 + 16px));
+  direction: rtl; max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--bg); color: var(--ink);
+  display: flex; flex-direction: column; font-family: "Cairo","Tajawal",system-ui,sans-serif; }
+.wd *, .wd *::before, .wd *::after { box-sizing: border-box; }
+.wd :is(button, a):focus-visible { outline: 3px solid #f5b92e; outline-offset: 2px; }
+.wd img { max-width: 100%; }
+@media (min-width: 520px) { .wd { box-shadow: 0 0 40px rgba(23,53,107,.12); } }
+
+/* ----- الهيدر ----- */
+.wd-head { background: linear-gradient(#1c7ddb, #1668bd); color: #fff; border-radius: 0 0 28px 28px; padding: 16px var(--gutter) 18px;
+  display: flex; align-items: center; gap: 12px; }
+.wd-head-t { flex: 1; text-align: center; min-width: 0; }
+.wd-head-t h1 { margin: 0; font-size: 1.35rem; }
+.wd-head-t p { margin: 2px 0 0; font-size: .85rem; opacity: .92; }
+.wd-head-side { display: flex; align-items: center; gap: 8px; min-width: 56px; justify-content: flex-start; }
+.wd-x { width: 52px; height: 52px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.9); background: var(--red);
+  color: #fff; cursor: pointer; flex: none; display: grid; place-items: center; }
+.wd-pill { display: inline-flex; align-items: center; gap: 4px; background: #ffd75e; color: var(--ink); border-radius: 999px;
+  padding: 6px 12px; font-weight: 700; text-decoration: none; }
+.wd-pill svg { color: #c98a00; }
+.wd-sw { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: #fff; color: var(--ink);
+  font: inherit; font-weight: 700; padding: 6px 8px 6px 12px; cursor: pointer; }
+.wd-sw i { width: 38px; height: 22px; border-radius: 99px; background: #b8cbe0; position: relative; transition: background .2s; }
+.wd-sw i::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: inset-inline-start .2s; }
+.wd-sw.on i { background: var(--green); }
+.wd-sw.on i::after { inset-inline-start: 18px; }
+
+.wd-segs { display: flex; gap: 5px; padding: 12px var(--gutter) 4px; }
+.wd-seg { flex: 1; height: 6px; border-radius: 99px; background: #c7dcf0; overflow: hidden; }
+.wd-seg i { display: block; height: 100%; background: #2b8be0; border-radius: 99px; transition: width .15s linear; }
+
+.wd-main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding-bottom: 24px; }
+.wd-main.pad { padding: 8px 20px 32px; }
+.wd-main.center, .center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+
+/* ----- درس الوضوء ----- */
+.wd-hero { position: relative; display: block; margin: 12px 20px 0; width: calc(100% - 40px); height: min(40vh, 330px);
+  border-radius: 28px; overflow: hidden; cursor: pointer; background: linear-gradient(135deg, #bfe6f5, #e6f6e9); box-shadow: 0 6px 0 var(--shadow); }
+.wd-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: wd-fade .35s; }
+.wd-num { position: absolute; top: 12px; inset-inline-start: 12px; width: 46px; height: 46px; border-radius: 50%; background: #f7c340;
+  display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; border: 3px solid rgba(255,255,255,.7); box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+.wd-times { position: absolute; top: 12px; inset-inline-end: 12px; background: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: .9rem; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+.wd-card { margin: 16px 20px 0; background: #fff; border-radius: 28px; padding: 18px; box-shadow: 0 6px 0 var(--shadow); display: flex; flex-direction: column; gap: 12px; animation: wd-up .3s; }
+.wd-card-top { display: flex; align-items: center; gap: 12px; }
+.wd-card-top h2 { flex: 1; margin: 0; font-size: 1.3rem; }
+.wd-av { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 3px solid #ffe08a; flex: none; }
+.wd-round { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: var(--green); display: grid; place-items: center;
+  box-shadow: 0 3px 0 var(--shadow), 0 0 0 1px var(--shadow); cursor: pointer; flex: none; }
+.wd-body { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.8; }
+.wd-dua { background: #fdf3d6; border: 2px solid #f1c76a; border-radius: 20px; padding: 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wd-dua p { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 2; color: #5a3a00; }
+.wd-tip { display: flex; gap: 10px; align-items: flex-start; background: #d8f5e6; color: #14705a; border-radius: 18px; padding: 12px 14px; font-weight: 700; line-height: 1.7; }
+.wd-tip svg { flex: none; margin-top: 4px; }
+.wd-src { display: flex; gap: 8px; align-items: flex-start; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
+.wd-src svg { flex: none; margin-top: 3px; }
+
+/* ----- الأزرار والفوتر ----- */
+.wd-foot { position: sticky; bottom: 0; display: flex; gap: 12px; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 35%); }
+.wd-foot.col { flex-direction: column; }
+.wd-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 16px;
+  background: linear-gradient(#ffd75e, #f5b92e); color: var(--ink); font: inherit; font-weight: 700; font-size: 1.1rem;
+  box-shadow: 0 5px 0 var(--gold-d); cursor: pointer; }
+.wd-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gold-d); }
+.wd-btn.white { background: #fff; color: var(--green); box-shadow: 0 5px 0 var(--shadow); }
+.wd-btn.small { flex: none; padding: 10px 24px; font-size: 1rem; }
+.wd-circle { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); display: grid; place-items: center;
+  box-shadow: 0 5px 0 var(--shadow); cursor: pointer; }
+.wd-circle:disabled { opacity: .45; cursor: default; }
+
+/* ----- التحدّي ولعبة الترتيب ----- */
+.wd-mascot { display: flex; align-items: flex-end; gap: 12px; padding: 16px 20px 8px; width: 100%; }
+.wd-mimg { height: 150px; width: auto; flex: none; animation: wd-pop .3s; }
+.wd-bubble { flex: 1; background: #fff; border: 3px solid #f5c84a; border-radius: 24px; padding: 14px 18px; margin-bottom: 40px;
+  font-weight: 700; font-size: 1.2rem; line-height: 1.7; box-shadow: 0 5px 0 var(--shadow); text-align: start; position: relative; }
+.wd-list { display: flex; flex-direction: column; gap: 16px; padding: 8px 20px; width: 100%; }
+.wd-opt { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 0; border-radius: 24px; padding: 24px 22px;
+  font: inherit; font-weight: 700; font-size: 1.2rem; color: var(--ink); text-align: start; cursor: pointer;
+  background: linear-gradient(#fff, #f1f6fc); box-shadow: 0 6px 0 #b9c9dc; transition: transform .1s; }
+.wd-opt:hover:not(:disabled) { transform: translateY(-2px); }
+.wd-opt:disabled { cursor: default; }
+.wd-opt.ok { background: linear-gradient(#e2fbef, #c8f3e0); box-shadow: 0 6px 0 #1a9c73; }
+.wd-opt.bad { background: linear-gradient(#ffe7ea, #ffc9d0); box-shadow: 0 6px 0 #b83a4b; }
+.wd-opt.ok b { color: #1a9c73; } .wd-opt.bad b { color: #b83a4b; }
+
+.wd-fb { position: sticky; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0; box-shadow: 0 -8px 24px rgba(23,53,107,.15); animation: wd-up .25s; }
+.wd-fb.ok { background: #d9f7e8; color: #0f6b4d; border-top: 5px solid var(--green); }
+.wd-fb.bad { background: #ffe9ec; color: #9a2a3a; border-top: 5px solid var(--red); }
+.wd-fb img { width: 76px; height: 76px; border-radius: 20px; object-fit: cover; flex: none; background: #fff3c9; }
+.wd-fb img[src$=".png"] { object-fit: contain; background: none; }
+.wd-fb-t { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wd-fb-t strong { font-size: 1.35rem; }
+.wd-fb-t span { font-weight: 700; font-size: .95rem; }
+.wd-fb-t em { font-style: normal; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #b87800; }
+.wd-fb .wd-btn { flex: none; padding: 14px 22px; }
+
+.wd-praise { width: min(260px, 70%); border-radius: 28px; box-shadow: 0 6px 0 var(--shadow); margin-top: 16px; animation: wd-pop .4s; }
+.wd-gold { margin: 0; color: #c88a00; font-size: 1.7rem; }
+.wd-meta { margin: 0; color: var(--muted); font-weight: 700; }
+.wd-earned { margin: 0; display: inline-flex; align-items: center; gap: 6px; background: #fff3c9; color: #8a5d00; border-radius: 999px; padding: 8px 16px; font-weight: 700; }
+.wd-stars { display: flex; gap: 10px; color: #b8cbe0; direction: ltr; }
+.wd-stars .on { color: #f7b928; filter: drop-shadow(0 3px 0 #d79c14); }
+
+.wd-nums { display: flex; gap: 6px; padding: 0 20px; }
+.wd-nums span { flex: 1; height: 44px; border-radius: 12px; background: #fff; display: grid; place-items: center; font-weight: 700; box-shadow: 0 3px 0 var(--shadow); }
+.wd-nums .cur { background: #ffd75e; } .wd-nums .done { background: var(--green); color: #fff; }
+.wd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 20px; }
+.wd-sc { position: relative; border: 0; border-radius: 24px; padding: 0; overflow: hidden; background: #fff; height: 190px;
+  box-shadow: 0 5px 0 var(--shadow); display: flex; flex-direction: column; font: inherit; color: var(--ink); cursor: pointer; transition: transform .1s; }
+.wd-sc:hover { transform: translateY(-2px); }
+.wd-sc img { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.wd-sc b { padding: 8px; font-size: .9rem; }
+.wd-sc.done { outline: 4px solid var(--green); opacity: .8; }
+.wd-sc .n { position: absolute; top: 8px; inset-inline-start: 8px; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.wd-sc.shake { animation: wd-shake .4s; outline: 4px solid var(--red); }
+
+/* ----- عبادتي ----- */
+.wd-h2 { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 1.25rem; }
+.wd-h2 svg { color: var(--green); }
+.wd-lessons { display: flex; flex-direction: column; gap: 16px; padding-top: 14px; }
+.wd-lesson { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 24px; padding: 12px; text-decoration: none; color: inherit; box-shadow: 0 6px 0 var(--shadow); transition: transform .12s; }
+a.wd-lesson:hover, a.wd-game:hover { transform: translateY(-3px); }
+.wd-lesson.off, .wd-game.off { opacity: .6; }
+.wd-thumb { width: 92px; height: 92px; border-radius: 18px; object-fit: cover; flex: none; background: #d7eaf8; }
+.wd-lt { flex: 1; display: flex; flex-direction: column; gap: 4px; } .wd-lt small { color: var(--muted); font-weight: 700; }
+.wd-mini { display: inline-flex; gap: 2px; color: #cdd9e8; } .wd-mini .on { color: #f7b928; }
+.wd-games { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 14px; }
+.wd-game { background: #fff; border-radius: 24px; padding: 16px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 0 var(--shadow); transition: transform .12s; }
+.wd-gi { width: 52px; height: 52px; border-radius: 14px; background: #ffd75e; display: grid; place-items: center; }
+.wd-gi.gold { background: linear-gradient(#ffe58a, #f5b92e); }
+.wd-game small { color: var(--muted); font-weight: 700; }
+
+/* ----- الإنجازات ----- */
+.wd-total { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 28px; padding: 14px; box-shadow: 0 6px 0 var(--shadow); margin-top: 12px; }
+.wd-total img { width: 120px; height: 112px; border-radius: 20px; object-fit: cover; }
+.wd-total small { display: block; color: var(--muted); font-weight: 700; }
+.wd-total strong { font-size: 3rem; line-height: 1.1; color: #c88a00; }
+.wd-tasks, .wd-log { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wd-tasks li { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 12px 14px; font-weight: 700; box-shadow: 0 3px 0 var(--shadow); }
+.wd-tasks li > span:nth-child(2) { flex: 1; }
+.wd-tick { width: 32px; height: 32px; border-radius: 50%; background: #e3ebf5; color: #8aa0ba; display: grid; place-items: center; }
+.wd-tasks li.ok .wd-tick { background: var(--green); color: #fff; }
+.wd-badges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+.wd-badge-c { background: #fff; border-radius: 22px; padding: 10px; text-align: center; box-shadow: 0 5px 0 var(--shadow); display: flex; flex-direction: column; gap: 4px; }
+.wd-badge-c img { width: 100%; aspect-ratio: 1.1; object-fit: cover; border-radius: 16px; filter: grayscale(1); opacity: .45; }
+.wd-badge-c.on img { filter: none; opacity: 1; }
+.wd-badge-c small { color: var(--muted); font-weight: 700; }
+.wd-badge-c.on small { color: var(--green); }
+.wd-log li { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 16px; padding: 10px 14px; font-weight: 700; }
+.wd-log b { display: inline-flex; align-items: center; gap: 4px; color: #b87800; }
+
+/* ----- إشعار النجمة ----- */
+.wd-toast { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 50; direction: rtl; display: flex; align-items: center; gap: 8px;
+  background: #fff; color: #17356b; border: 3px solid #f5c84a; border-radius: 999px; padding: 10px 20px; font: 700 1rem "Cairo","Tajawal",system-ui,sans-serif;
+  box-shadow: 0 8px 24px rgba(23,53,107,.25); animation: wd-toast 2s both; }
+.wd-toast svg { color: #f5b92e; } .wd-toast b { color: #b87800; }
+
+@keyframes wd-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wd-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wd-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes wd-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes wd-toast { 0% { opacity: 0; transform: translate(-50%, -16px); } 12%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
+@media (prefers-reduced-motion: reduce) { .wd *, .wd-toast { animation: none !important; transition: none !important; } }
+
+/* ===== اللاب والشاشات الكبيرة ===== */
+@media (min-width: 900px) {
+  .wd { max-width: none; box-shadow: none; }
+  .wd-head { padding-block: 20px; } .wd-head-t h1 { font-size: 1.6rem; }
+  .wd-main.pad { padding: 16px 24px 40px; }
+
+  /* الدرس: الصورة على اليمين والكارت على الشمال */
+  .wd-main.lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; padding: 24px 24px 32px; }
+  .wd-main.lesson .wd-hero { margin: 0; width: 100%; height: min(62vh, 520px); position: sticky; top: 24px; }
+  .wd-main.lesson .wd-card { margin: 0; padding: 26px; }
+  .wd-body { font-size: 1.4rem; }
+  .wd-foot { justify-content: center; }
+  .wd-foot .wd-btn { max-width: 420px; }
+
+  /* التحدّي ولعبة الترتيب: عمود في النص */
+  .wd-main.quiz { max-width: 800px; }
+  .wd-mimg { height: 190px; }
+  .wd-bubble { font-size: 1.4rem; }
+  .wd-opt { font-size: 1.35rem; padding: 26px 28px; }
+  .wd-cards { grid-template-columns: repeat(4, 1fr); }
+  .wd-sc { height: 220px; }
+  .wd-nums { padding: 0 20px; }
+  .wd-fb .wd-btn { min-width: 180px; }
+
+  /* عبادتي: ٣ كروت جنب بعض */
+  .wd-lessons { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .wd-lesson { flex-direction: column; align-items: stretch; text-align: center; padding: 14px; }
+  .wd-lesson > svg { display: none; }
+  .wd-thumb { width: 100%; height: 180px; }
+  .wd-lt { align-items: center; }
+  .wd-games { grid-template-columns: repeat(3, 1fr); }
+  .wd-badges { grid-template-columns: repeat(4, 1fr); }
+}
